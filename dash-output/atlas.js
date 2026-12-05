@@ -80,7 +80,9 @@ function widgetCard(widget) {
   frame.src = widget.src;
   frame.loading = 'lazy';
   frame.setAttribute('scrolling', 'no');
-  Object.assign(frame.style, {display: 'block', width: '100%', aspectRatio: '16 / 9', border: '0'});
+  // Maps fill most of the screen height; charts stay 16:9
+  Object.assign(frame.style, {display: 'block', width: '100%', border: '0'},
+    view === 'spatial' ? {height: '85vh'} : {aspectRatio: '16 / 9'});
   card.append(frame);
 
   if (widget.source) card.append(el('p', `Source: ${widget.source}`));

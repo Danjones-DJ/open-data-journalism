@@ -14,13 +14,13 @@ window.atlasPlots = {
         title: "GCSE grades 7 and above",
         unit: "Share of GCSE entries graded 7 or above, English regions, 2026 (%)",
         src: "./standard/uk-std-current-gcse-7-and-above.html",
-        source: "JCQ (provisional)"
+        source: "JCQ"
       },
       {
         title: "Change in GCSE grades 7 and above",
         unit: "Change in share of entries graded 7 or above since 2025 (pp)",
         src: "./standard/uk-std-year-change-gcse-7-and-above.html",
-        source: "JCQ (provisional)"
+        source: "JCQ"
       }
     ],
     Energy: [
@@ -58,5 +58,16 @@ window.atlasPlots = {
       }
     ]
   },
-  spatial: {}
+  spatial: {
+    Government: [
+      {
+        title: "A&E waits",
+        unit: "Share of A&E patients seen within 4 hours, acute trusts in England, October 2026 (%)",
+        value: "74.0%",
+        change: "England only",
+        src: "./spatial/eng-std-ae-4hr-map.html",
+        source: "NHS England, NHS ODS, postcodes.io, GADM"
+      }
+    ]
+  }
 };
