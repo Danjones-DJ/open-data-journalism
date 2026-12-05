@@ -1,6 +1,6 @@
 # WGP Live
 
-**Live:** <https://weathered-shadow-874d.dmj-primary.workers.dev/>
+**Live:** <[https://weathered-shadow-874d.dmj-primary.workers.dev/](https://open-data-journalism.dmj-primary.workers.dev/?view=standard)/>
 
 ------------------------------------------------------------------------
 
