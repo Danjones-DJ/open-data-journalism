@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WGP Live — Atlas</title>
+  <link rel="stylesheet" href="./index.css">
+  <script defer src="./plots.js"></script>
+  <script defer src="./atlas.js"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">PUBLIC DATA, IN PERSPECTIVE</p>
+    <h1>WGP <span>Live</span></h1>
+    <div class="about">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+    </div>
+    <nav aria-label="Atlas views">
+      <a href="?view=standard" aria-current="page">Standard</a>
+      <a href="?view=spatial">Spatial</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Britain at a glance</h2>
+    <p class="subtitle">Change in the past 1 year</p>
+    <div id="topics" class="topics" role="group" aria-label="Topics"></div>
+    <p id="status" role="status" class="sr-only"></p>
+    <div id="plots" class="plots"></div>
+    <button id="more" class="more" aria-controls="plots">Show more</button>
+    <noscript>Enable JavaScript to view the Atlas charts.</noscript>
+  </main>
+</body>
+</html>
