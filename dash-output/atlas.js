@@ -10,13 +10,13 @@ document.body.classList.add(view);
 document.querySelector('nav [aria-current]').removeAttribute('aria-current');
 document.querySelector(`nav a[href="?view=${view}"]`).setAttribute('aria-current', 'page');
 
+// Static design-reference cards, shown only when a topic has no live charts in plots.js.
 // [title, latest value, change vs previous year, y step, series svg, series top, endpoint y]
-// Also used to label the live iframe charts (matched on title).
 const charts = [
   ['Renewables', '51.83%', '+1.13', 20, 'b938d', 36.11, 33.11],
   ['Fossil fuels', '35.78%', '+0.74', 30, '04733', 30.74, 105.38],
-  ['Nuclear', '12.39%', '−1.88', 10, '18252', 49.05, 102.99],
-  ['Net imports', '6.10%', '−1.73', 3, '509a2', 35.15, 61.94],
+  ['Nuclear', '12.39%', '-1.88', 10, '18252', 49.05, 102.99],
+  ['Net imports', '6.10%', '-1.73', 3, '509a2', 35.15, 61.94],
 ];
 const resize = new ResizeObserver(entries => {
   entries.forEach(({target, contentRect}) => {
@@ -52,29 +52,27 @@ function chart([title, value, change, step, series, top, dot]) {
   return card;
 }
 
-// Live chart card: same wrapper as the design reference, with the r2d3 export in a 16:9 iframe.
+// Live chart card: title, unit, headline value + change, the r2d3 export in a 16:9 iframe, source.
+// Every field except title and src is optional and comes from plots.js.
 // The D3 script sizes itself to the iframe's width, so no scaling is applied (text stays at true 12px).
 function widgetCard(widget) {
   const card = document.createElement('article');
   card.className = 'chart';
-  const details = charts.find(c => c[0] === widget.title);
+  const el = (tag, text, className) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
 
-  const heading = document.createElement('h3');
-  heading.textContent = widget.title;
-  card.append(heading);
+  card.append(el('h3', widget.title));
+  if (widget.unit) card.append(el('p', widget.unit));
 
-  if (details) {
-    const [, value, change] = details;
-    const units = document.createElement('p');
-    units.textContent = 'Share of UK generation (%)';
-    const metric = document.createElement('div');
-    metric.className = 'metric';
-    const strong = document.createElement('strong');
-    strong.textContent = value;
-    const delta = document.createElement('p');
-    delta.textContent = `${change} pp vs 2024`;
-    metric.append(strong, delta);
-    card.append(units, metric);
+  if (widget.value || widget.change) {
+    const metric = el('div', '', 'metric');
+    if (widget.value) metric.append(el('strong', widget.value));
+    if (widget.change) metric.append(el('p', widget.change));
+    card.append(metric);
   }
 
   const frame = document.createElement('iframe');
@@ -85,11 +83,7 @@ function widgetCard(widget) {
   Object.assign(frame.style, {display: 'block', width: '100%', aspectRatio: '16 / 9', border: '0'});
   card.append(frame);
 
-  if (details) {
-    const source = document.createElement('p');
-    source.textContent = 'Source: Ember';
-    card.append(source);
-  }
+  if (widget.source) card.append(el('p', `Source: ${widget.source}`));
   return card;
 }
 

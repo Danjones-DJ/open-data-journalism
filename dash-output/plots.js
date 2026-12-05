@@ -1,22 +1,54 @@
 // Paths are relative to dash-output/index.html.
+// Each chart: title and src are required. unit, value, change and source are optional
+// and appear on the card around the chart.
 window.atlasPlots = {
   standard: {
+    Education: [
+      {
+        title: "GCSE grades 7 and above",
+        unit: "Share of GCSE entries graded 7 or above, English regions, 2026 (%)",
+        src: "./standard/uk-std-current-gcse-7-and-above.html",
+        source: "JCQ (provisional)"
+      },
+      {
+        title: "Change in GCSE grades 7 and above",
+        unit: "Change in share of entries graded 7 or above since 2025 (pp)",
+        src: "./standard/uk-std-year-change-gcse-7-and-above.html",
+        source: "JCQ (provisional)"
+      }
+    ],
     Energy: [
       {
         title: "Renewables",
-        src: "./standard/gb-std-renewables.html"
+        unit: "Share of UK generation (%)",
+        value: "51.83%",
+        change: "+1.13 pp vs 2024",
+        src: "./standard/gb-std-renewables.html",
+        source: "Ember"
       },
       {
         title: "Fossil fuels",
-        src: "./standard/gb-std-fossil-fuels.html"
+        unit: "Share of UK generation (%)",
+        value: "35.78%",
+        change: "+0.74 pp vs 2024",
+        src: "./standard/gb-std-fossil-fuels.html",
+        source: "Ember"
       },
       {
         title: "Nuclear",
-        src: "./standard/gb-std-nuclear.html"
+        unit: "Share of UK generation (%)",
+        value: "12.39%",
+        change: "-1.88 pp vs 2024",
+        src: "./standard/gb-std-nuclear.html",
+        source: "Ember"
       },
       {
         title: "Net imports",
-        src: "./standard/gb-std-net-imports.html"
+        unit: "Share of UK generation (%)",
+        value: "6.10%",
+        change: "-1.73 pp vs 2024",
+        src: "./standard/gb-std-net-imports.html",
+        source: "Ember"
       }
     ]
   },

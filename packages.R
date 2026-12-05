@@ -8,3 +8,6 @@ library(classInt) # Create classes
 library(ggthemes) # Map
 library(rmapshaper)
 library(lubridate)
+library(rvest)
+library(readxl)
+library(janitor)
