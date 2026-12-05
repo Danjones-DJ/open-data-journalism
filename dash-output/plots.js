@@ -5,6 +5,12 @@ window.atlasPlots = {
   standard: {
     Education: [
       {
+        title: "A level top grades: A* vs A",
+        unit: "Change in share of A level entries at each grade since 2025 (pp)",
+        src: "./standard/gb-std-alevel-topband-changes.html",
+        source: "JCQ"
+      },
+      {
         title: "GCSE grades 7 and above",
         unit: "Share of GCSE entries graded 7 or above, English regions, 2026 (%)",
         src: "./standard/uk-std-current-gcse-7-and-above.html",

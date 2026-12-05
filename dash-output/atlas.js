@@ -90,6 +90,7 @@ function widgetCard(widget) {
 function render() {
   plots.querySelectorAll('.plot-window').forEach(el => resize.unobserve(el));
   plots.replaceChildren();
+  plots.dataset.topic = topic;   // lets index.css set columns per topic
   [...buttons.children].forEach(button => button.setAttribute('aria-pressed', String(button.textContent === topic)));
   const widgets = window.atlasPlots?.[view]?.[topic] ?? [];
   const samples = !widgets.length && view === 'standard' && topic === 'Energy' ? charts : [];

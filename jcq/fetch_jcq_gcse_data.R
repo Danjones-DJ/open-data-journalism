@@ -1,4 +1,4 @@
-fetch_jcq_data = function(jcq_url = "https://www.jcq.org.uk/exam-results-data/") {
+fetch_jcq_gcse_data = function(jcq_url = "https://www.jcq.org.uk/exam-results-data/") {
   # Remote session
   live = read_html_live(jcq_url)
   Sys.sleep(3)
