@@ -56,6 +56,24 @@ window.atlasPlots = {
         src: "./standard/gb-std-net-imports.html",
         source: "Ember"
       }
+    ],
+    Government: [
+      {
+        title: "Total business costs of Members of Parliament",
+        unit: "Net business costs per MP, 2026-27 (£)",
+        value: "£5,338",
+        change: "Median reported across 652 MPs",
+        src: "./standard/uk-std-mp-beeswarm.html",
+        source: "IPSA"
+      },
+      {
+        title: "Spending vs share of MPs",
+        unit: "Share of business costs ÷ share of MPs, by party, 2026-27 so far (×)",
+        value: "1.36×",
+        change: "Reform UK, highest of any party",
+        src: "./standard/uk-std-mp-ratio-bar.html",
+        source: "IPSA"
+      }
     ]
   },
   spatial: {
